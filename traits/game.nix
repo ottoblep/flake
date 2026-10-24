@@ -35,6 +35,8 @@
     ];
 
     services.zerotierone.enable = true;
+
+    programs.gamescope.enable = true;
   };
 }
 
