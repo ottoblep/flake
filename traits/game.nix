@@ -19,6 +19,7 @@
 
     programs.steam = {
       enable = true;
+      package = pkgs.unstable.steam;
       remotePlay.openFirewall = true; # Opens ports for Steam Link / Remote Play
       dedicatedServer.openFirewall = true; # Open ports for dedicated server discovery
     };
