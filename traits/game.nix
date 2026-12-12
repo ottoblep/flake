@@ -23,11 +23,37 @@
       dedicatedServer.openFirewall = true; # Open ports for dedicated server discovery
     };
 
-    # Use SteamLink instead
-    # programs.alvr = {
-    #   enable = true;
-    #   openFirewall = true;
-    # };
+    hardware.steam-hardware.enable = true;
+
+    services.wivrn = {
+      enable = true;
+      openFirewall = true;
+      autoStart = true;
+    };
+
+    environment.etc."nvidia/nvidia-application-profiles-rc.d/50-wivrn.json".text = builtins.toJSON {
+      rules = [
+        {
+          pattern = { feature = "procname"; matches = "wivrn-server"; };
+          profile = "NoCudaPerfLimit";
+        }
+      ];
+      profiles = [
+        {
+          name = "NoCudaPerfLimit";
+          settings = [ { key = "CudaNoStablePerfLimit"; value = true; } ];
+        }
+      ];
+    };
+
+    environment.sessionVariables = {
+      PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES = "1";
+    };
+
+    programs.envision = {
+      enable = true;
+      openFirewall = true;
+    };
 
     # Required by heroic 2.18.1
     nixpkgs.config.permittedInsecurePackages = [
