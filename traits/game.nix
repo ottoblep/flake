@@ -29,6 +29,11 @@
       enable = true;
       openFirewall = true;
       autoStart = true;
+      steam = {
+        enable = true; 
+        importOXRRuntimes = true;
+      };
+      highPriority = true;
       package = pkgs.unstable.wivrn.override { cudaSupport = true; };
     };
 
