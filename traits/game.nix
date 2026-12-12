@@ -14,7 +14,7 @@
       lutris
       heroic
       r2modman
-      bottles
+      pkgs.unstable.bottles
     ];
 
     programs.steam = {
@@ -55,6 +55,7 @@
 
     environment.sessionVariables = {
       PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES = "1";
+      PRESSURE_VESSEL_FILESYSTEMS_RW = "/run/user/1000/wivrn";
     };
 
     # Required by heroic 2.18.1
