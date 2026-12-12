@@ -29,6 +29,7 @@
       enable = true;
       openFirewall = true;
       autoStart = true;
+      package = pkgs.wivrn.override { cudaSupport = true; };
     };
 
     environment.etc."nvidia/nvidia-application-profiles-rc.d/50-wivrn.json".text = builtins.toJSON {

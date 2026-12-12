@@ -81,8 +81,6 @@
 
       hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 
-      nixpkgs.config.cudaSupport = true;
-
       nix.settings = {
         substituters = [
           "https://cache.nixos.org/"
