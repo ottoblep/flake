@@ -50,11 +50,6 @@
       PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES = "1";
     };
 
-    programs.envision = {
-      enable = true;
-      openFirewall = true;
-    };
-
     # Required by heroic 2.18.1
     nixpkgs.config.permittedInsecurePackages = [
       "electron-36.9.5"
