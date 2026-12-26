@@ -99,6 +99,7 @@
                   traits.virtualization
                   traits.gnome
                   traits.game
+                  traits.vr
                   services.rdp
                   services.nix-serve
                   services.avahi
@@ -269,6 +270,7 @@
         traits.nixos = ./traits/nixos.nix;
         traits.gnome = ./traits/gnome.nix;
         traits.game = ./traits/game.nix;
+        traits.vr = ./traits/vr.nix;
         traits.kiosk = ./traits/kiosk.nix;
         traits.embedded = ./traits/embedded.nix;
 
